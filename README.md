@@ -345,8 +345,8 @@ layout above, **`SUPER` = Caps Lock** and **`SUPER+⌘` = Caps Lock + Tab**:
 | --- | --- |
 | `SUPER H J K L` | Move the focused window (vim directions) |
 | `SUPER+⌘ H J K L` | `join-with` — merge the window into the neighbouring container |
-| `SUPER 1…5 M F Z C` | Focus a workspace (and launch its app if empty) |
-| `SUPER+⌘ 1…5 M F Z C` | Move the window to that workspace **and** follow it |
+| `SUPER 1…5 M F Z C X` | Focus a workspace (and launch its app if empty) |
+| `SUPER+⌘ 1…5 M F Z C X` | Move the window to that workspace **and** follow it |
 | `SUPER Page Up` / `Page Down` | Resize the window smart `+50` / `-50` |
 | `SUPER T` / `A` | Layout: tiles / accordion |
 | `SUPER+⌘ T` | Layout: floating ⇄ tiling |
@@ -377,16 +377,22 @@ Karabiner's page-key rule actually delivers — see
 | `F` | Finder | `com.apple.finder` (opens `~`) |
 | `Z` | Zen Browser | `app.zen-browser.zen` |
 | `C` | Coding — Claude | `com.anthropic.claudefordesktop` |
+| `X` | Calendar — Notion Calendar | `com.cron.electron` (still its old Cron id) |
 
 Apps reach their workspace through `on-window-detected` rules, which fire when a window
-appears. The four lettered workspaces additionally **launch their app on demand**: the
-binding runs `workspace X` and then, guarded by
-`aerospace list-windows --workspace X --count`, an `open -b <bundle-id>` — so the app is
+appears. The five lettered workspaces additionally **launch their app on demand**: the
+binding runs `workspace <W>` and then, guarded by
+`aerospace list-windows --workspace <W> --count`, an `open -b <bundle-id>` — so the app is
 started only when the workspace is empty, and focusing a workspace that already has
 windows never steals focus or spawns duplicates.
 
-One Karabiner interaction to keep in mind: rule 09 turns a held **Tab** into ⌘, so the
-`⌥Tab` / `⌥⇧Tab` bindings need a quick, deliberate Tab tap.
+Two Karabiner interactions to keep in mind:
+
+- Rule 09 turns a held **Tab** into ⌘, so the `⌥Tab` / `⌥⇧Tab` bindings need a quick,
+  deliberate Tab tap.
+- Rule 01 rewrites <kbd>X</kbd> into <kbd>B</kbd> **while Recut is frontmost**, whatever
+  modifiers are held — so `SUPER + X` does not reach AeroSpace from inside Recut, and the
+  calendar workspace has to be reached another way there. Every other app is unaffected.
 
 ---
 

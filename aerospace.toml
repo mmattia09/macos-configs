@@ -10,8 +10,8 @@
 #  CHEAT SHEET
 #    SUPER      H J K L           move the focused window        (vim directions)
 #    SUPER+CMD  H J K L           join the window with its neighbour
-#    SUPER      1..5 M F Z C      focus workspace  (opens its app if empty)
-#    SUPER+CMD  1..5 M F Z C      move the window there and follow it
+#    SUPER      1..5 M F Z C X    focus workspace  (opens its app if empty)
+#    SUPER+CMD  1..5 M F Z C X    move the window there and follow it
 #    SUPER      Page Up / Down    resize the focused window +50 / -50
 #    SUPER      T / A             layout tiles / accordion
 #    SUPER+CMD  T                 layout floating <-> tiling
@@ -24,7 +24,7 @@
 #    2  free                                      F  Finder
 #    3  free                                      Z  Zen Browser
 #    4  free                                      C  coding (Claude)
-#    5  free
+#    5  free                                      X  calendar (Notion Calendar)
 # =============================================================================
 
 
@@ -128,6 +128,7 @@ alt-ctrl-shift-m = ['workspace M', 'exec-and-forget [ "$(/opt/homebrew/bin/aeros
 alt-ctrl-shift-f = ['workspace F', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace F --count)" = 0 ] && open -b com.apple.finder ~']
 alt-ctrl-shift-z = ['workspace Z', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace Z --count)" = 0 ] && open -b app.zen-browser.zen']
 alt-ctrl-shift-c = ['workspace C', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace C --count)" = 0 ] && open -b com.anthropic.claudefordesktop']
+alt-ctrl-shift-x = ['workspace X', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace X --count)" = 0 ] && open -b com.cron.electron']
 
 # --- Move the focused window to a workspace and follow it --------------------
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
@@ -140,6 +141,7 @@ cmd-alt-ctrl-shift-m = ['move-node-to-workspace M', 'workspace M']
 cmd-alt-ctrl-shift-f = ['move-node-to-workspace F', 'workspace F']
 cmd-alt-ctrl-shift-z = ['move-node-to-workspace Z', 'workspace Z']
 cmd-alt-ctrl-shift-c = ['move-node-to-workspace C', 'workspace C']
+cmd-alt-ctrl-shift-x = ['move-node-to-workspace X', 'workspace X']
 
 # --- Workspaces and monitors -------------------------------------------------
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
@@ -195,3 +197,9 @@ backspace = ['close-all-windows-but-current', 'mode main']
 [[on-window-detected]]
     if.app-id = 'com.anthropic.claudefordesktop'
     run = 'move-node-to-workspace C'
+
+# --- X: calendar -------------------------------------------------------------
+# Notion Calendar still ships under its old Cron bundle id.
+[[on-window-detected]]
+    if.app-id = 'com.cron.electron'
+    run = 'move-node-to-workspace X'
