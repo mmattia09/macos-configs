@@ -1,0 +1,13 @@
+{
+    "manipulators": [
+        {
+            "description": "volume up and down for Apple Music",
+            "from": {
+                "key_code": "spacebar",
+                "modifiers": { "mandatory": ["left_shift", "left_control", "left_option"] }
+            },
+            "to": [{ "shell_command": "/Users/$(whoami)/script_helpers/toggle_music_volume.sh" }],
+            "type": "basic"
+        }
+    ]
+}

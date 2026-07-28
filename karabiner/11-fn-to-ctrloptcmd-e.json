@@ -1,0 +1,18 @@
+{
+    "description": "fn → ⌃⌥⌘+E",
+    "manipulators": [
+        {
+            "from": {
+                "key_code": "fn",
+                "modifiers": { "optional": ["any"] }
+            },
+            "to": [
+                {
+                    "key_code": "e",
+                    "modifiers": ["left_command", "left_control", "left_option"]
+                }
+            ],
+            "type": "basic"
+        }
+    ]
+}

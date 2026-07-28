@@ -1,0 +1,21 @@
+{
+    "description": "recut delete → Z to Delete",
+    "manipulators": [
+        {
+            "conditions": [
+                {
+                    "bundle_identifiers": [
+                        "^co\\.tinywins\\.recut$"
+                    ],
+                    "type": "frontmost_application_if"
+                }
+            ],
+            "from": {
+                "key_code": "z",
+                "modifiers": { "optional": ["any"] }
+            },
+            "to": [{ "key_code": "delete_or_backspace" }],
+            "type": "basic"
+        }
+    ]
+}

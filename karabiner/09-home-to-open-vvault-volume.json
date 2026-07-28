@@ -1,0 +1,13 @@
+{
+    "manipulators": [
+        {
+            "description": "home → open /Volumes/vvault in finder",
+            "from": {
+                "key_code": "home",
+                "modifiers": { "optional": ["any"] }
+            },
+            "to": [{ "shell_command": "open /Volumes/vvault" }],
+            "type": "basic"
+        }
+    ]
+}

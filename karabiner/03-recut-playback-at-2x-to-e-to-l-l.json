@@ -1,0 +1,24 @@
+{
+    "description": "recut playback at 2x → E to L L",
+    "manipulators": [
+        {
+            "conditions": [
+                {
+                    "bundle_identifiers": [
+                        "^co\\.tinywins\\.recut$"
+                    ],
+                    "type": "frontmost_application_if"
+                }
+            ],
+            "from": {
+                "key_code": "e",
+                "modifiers": { "optional": ["any"] }
+            },
+            "to": [
+                { "key_code": "l" },
+                { "key_code": "l" }
+            ],
+            "type": "basic"
+        }
+    ]
+}
