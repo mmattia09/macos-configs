@@ -6,7 +6,9 @@ diffed, versioned and restored on a fresh machine.
 
 ```
 .
-├── karabiner/              # Karabiner-Elements complex modifications, one rule per file
+├── karabiner/
+│   ├── 01…11-*.json        # Karabiner-Elements complex modifications, one rule per file
+│   └── karabiner.json      # the complete Karabiner config, ready to drop in
 ├── aerospace.toml          # AeroSpace tiling window manager config
 └── finalcutpro.commandset  # Final Cut Pro keyboard command set (binary plist)
 ```
@@ -53,13 +55,18 @@ window resize bindings listen for.
 ## `karabiner/` — Karabiner-Elements
 
 [Karabiner-Elements](https://karabiner-elements.pqrs.org/) is a low-level keyboard
-customizer for macOS. This folder contains **only the complex modifications** extracted
-from my `karabiner.json`, split into one JSON file per rule so each remap can be reviewed,
-diffed and copied independently. Profile-level settings (simple modifications, virtual
-keyboard type, machine-specific paths) are intentionally not tracked here.
+customizer for macOS. This folder holds the configuration twice over:
 
-Files are numbered to preserve the original rule order, which is also the evaluation order
-Karabiner uses when two rules could match the same key.
+- **[`karabiner.json`](karabiner/karabiner.json)** — the complete config as
+  Karabiner-Elements writes it, so a fresh machine can be set up by copying one file. The
+  only edit is the removal of the `machine_specific` block, which holds a per-device UUID
+  and local paths; Karabiner writes a fresh one on first run.
+- **`01…11-*.json`** — the same 11 complex modifications split one per file, so each remap
+  can be read, diffed and copied on its own. Reassembled they are byte-identical to the
+  `rules` array of the full config.
+
+The numbers preserve the original rule order, which is also the order Karabiner evaluates
+them in when two rules could match the same key.
 
 ### Rule reference
 
@@ -111,7 +118,7 @@ playback rate up — so two of them means **2× forward playback** from one keys
 
 <br>
 
-Global. `⌃⌥⇧ + Space` (i.e. **Caps Lock + Space** with rule 12 active) runs the shell
+Global. `⌃⌥⇧ + Space` (i.e. **Caps Lock + Space** with rule 11 active) runs the shell
 script:
 
 ```
@@ -129,27 +136,7 @@ and a "quiet" volume — a one-key ducking switch for when someone starts talkin
 </details>
 
 <details>
-<summary><b>05 — <code>quick app opener</code></b> · <kbd>Caps Lock</kbd>+<kbd>M</kbd> launches Music</summary>
-
-<br>
-
-Global. `⌃⌥⇧ + M` runs `open /System/Applications/Music.app`, focusing Apple Music if it is
-already running and launching it otherwise. **M** for Music — the pattern is meant to grow
-into more letters, one app each.
-
-> **Overlap with AeroSpace:** this rule swallows `⌃⌥⇧ + M` before AeroSpace can see it, so
-> the `alt-ctrl-shift-m = workspace M` binding never fires. The end result is nearly the
-> same — Music is launched/focused and AeroSpace follows the focus onto workspace M, where
-> `on-window-detected` parks it — but the rule is now redundant with the workspace binding,
-> which additionally does nothing when Music is already open. Delete this rule if you want
-> `⌃⌥⇧ + M` to be a plain workspace switch.
-
-**File:** [`05-quick-app-opener.json`](karabiner/05-quick-app-opener.json)
-
-</details>
-
-<details>
-<summary><b>06 — <code>page up/down → ⌘+/⌘-</code></b> · turn the paging keys into zoom keys</summary>
+<summary><b>05 — <code>page up/down → ⌘+/⌘-</code></b> · turn the paging keys into zoom keys</summary>
 
 <br>
 
@@ -169,12 +156,12 @@ Because held modifiers pass through untouched, **Caps Lock + Page Up/Down** come
 `⌃⌥⇧⌘=` / `⌃⌥⇧⌘-`, which AeroSpace binds to `resize smart +50` / `-50`. Same two keys:
 zoom the content on their own, resize the window with the super key held.
 
-**File:** [`06-page-up-down-to-cmd-cmd.json`](karabiner/06-page-up-down-to-cmd-cmd.json)
+**File:** [`05-page-up-down-to-cmd-cmd.json`](karabiner/05-page-up-down-to-cmd-cmd.json)
 
 </details>
 
 <details>
-<summary><b>07 — <code>accenti vocali</code></b> · Italian accented vowels on a US keyboard</summary>
+<summary><b>06 — <code>accenti vocali</code></b> · Italian accented vowels on a US keyboard</summary>
 
 <br>
 
@@ -205,12 +192,12 @@ a vowel followed by a digit is not mistaken for a chord.
 > Requires a layout where `` ` `` and `⌥E` behave as dead keys (US / U.S. International /
 > ABC). On a true Italian layout the outputs would differ.
 
-**File:** [`07-accenti-vocali.json`](karabiner/07-accenti-vocali.json)
+**File:** [`06-accenti-vocali.json`](karabiner/06-accenti-vocali.json)
 
 </details>
 
 <details>
-<summary><b>08 — <code>end → open ~/hub/%temp in Finder</code></b> · one key to the scratch folder</summary>
+<summary><b>07 — <code>end → open ~/hub/%temp in Finder</code></b> · one key to the scratch folder</summary>
 
 <br>
 
@@ -220,27 +207,27 @@ scratch/downloads-staging folder in Finder. Modifiers optional.
 > **Machine-specific:** the path is hard-coded to `/Users/mattia`. Change it when
 > restoring on another account.
 
-**File:** [`08-end-to-open-temp-folder.json`](karabiner/08-end-to-open-temp-folder.json)
+**File:** [`07-end-to-open-temp-folder.json`](karabiner/07-end-to-open-temp-folder.json)
 
 </details>
 
 <details>
-<summary><b>09 — <code>home → open /Volumes/vvault in Finder</code></b> · one key to the external drive</summary>
+<summary><b>08 — <code>home → open /Volumes/vvault in Finder</code></b> · one key to the external drive</summary>
 
 <br>
 
 Global. <kbd>Home</kbd> runs `open /Volumes/vvault`, jumping straight to the `vvault`
-volume (the media/archive drive). Modifiers optional. Together with rule 08, the
+volume (the media/archive drive). Modifiers optional. Together with rule 07, the
 `Home`/`End` pair becomes a two-key file-navigation cluster.
 
 > Silently does nothing when the volume is not mounted.
 
-**File:** [`09-home-to-open-vvault-volume.json`](karabiner/09-home-to-open-vvault-volume.json)
+**File:** [`08-home-to-open-vvault-volume.json`](karabiner/08-home-to-open-vvault-volume.json)
 
 </details>
 
 <details>
-<summary><b>10 — <code>tab → ⌘ when held, tab when tapped</code></b> · dual-role Tab key</summary>
+<summary><b>09 — <code>tab → ⌘ when held, tab when tapped</code></b> · dual-role Tab key</summary>
 
 <br>
 
@@ -250,19 +237,19 @@ Global dual-role remap:
 - **Held with another key** → <kbd>⌘</kbd> (`left_command`).
 
 This puts Command under the left pinky's *home row* neighbour, so `⌘C`, `⌘V`, `⌘T`, `⌘W`
-are all reachable without the thumb stretching under the palm. Combined with rule 12,
+are all reachable without the thumb stretching under the palm. Combined with rule 11,
 holding **Caps Lock + Tab** produces the full `⌃⌥⇧⌘` "hyper" chord used by the
 `cmd-alt-ctrl-shift-*` AeroSpace bindings.
 
 > **Note:** while Tab is held it *is* Command, so app-switching with `⌘Tab` has to be done
 > with the physical Command key.
 
-**File:** [`10-tab-to-command-hold-tab-alone.json`](karabiner/10-tab-to-command-hold-tab-alone.json)
+**File:** [`09-tab-to-command-hold-tab-alone.json`](karabiner/09-tab-to-command-hold-tab-alone.json)
 
 </details>
 
 <details>
-<summary><b>11 — <code>fn → ⌃⌥⌘+E</code></b> · the globe key as a single-shot trigger</summary>
+<summary><b>10 — <code>fn → ⌃⌥⌘+E</code></b> · the globe key as a single-shot trigger</summary>
 
 <br>
 
@@ -271,12 +258,12 @@ is turned into the chord `⌃⌥⌘ + E` — a rare combination that no app clai
 it can be bound as a global hotkey in a launcher, a recorder, or any app that listens for
 it. Modifiers optional.
 
-**File:** [`11-fn-to-ctrloptcmd-e.json`](karabiner/11-fn-to-ctrloptcmd-e.json)
+**File:** [`10-fn-to-ctrloptcmd-e.json`](karabiner/10-fn-to-ctrloptcmd-e.json)
 
 </details>
 
 <details>
-<summary><b>12 — <code>caps lock → ⌃⌥⇧ when held, <code>_</code> when tapped</code></b> · the keystone of the layout</summary>
+<summary><b>11 — <code>caps lock → ⌃⌥⇧ when held, <code>_</code> when tapped</code></b> · the keystone of the layout</summary>
 
 <br>
 
@@ -286,33 +273,40 @@ Global dual-role remap, and the one every other shortcut is built on:
 - **Tapped alone** (`to_if_alone`) → `_` (`⇧` + `-`), i.e. an underscore.
 
 Holding Caps Lock is what makes the AeroSpace `alt-ctrl-shift-*` bindings and the
-shell-command rules 04 and 05 comfortable to reach; tapping it gives a dedicated
+shell-command rule 04 comfortable to reach; tapping it gives a dedicated
 underscore key for `snake_case` file and variable names. Caps Lock's original function is
 given up entirely.
 
-**File:** [`12-caps-lock-to-hyper-underscore-alone.json`](karabiner/12-caps-lock-to-hyper-underscore-alone.json)
+**File:** [`11-caps-lock-to-hyper-underscore-alone.json`](karabiner/11-caps-lock-to-hyper-underscore-alone.json)
 
 </details>
 
 ### Installing the rules
 
-Each file is a **bare Karabiner rule object** (`description` + `manipulators`), not a
-full config and not a complex-modifications asset. There are two ways to use them.
+**A. Take everything** — quit Karabiner-Elements, copy the full config into place, start it
+again:
 
-**A. Paste into the active profile** — put the rule objects into
+```bash
+cp karabiner/karabiner.json ~/.config/karabiner/karabiner.json
+```
+
+The numbered files are **bare rule objects** (`description` + `manipulators`), so they are
+not a drop-in config on their own. Two ways to use them individually:
+
+**B. Merge into an existing profile** — put the rule objects into
 `~/.config/karabiner/karabiner.json` under
 `profiles[0].complex_modifications.rules`:
 
 ```bash
-jq -s '{profiles:[{complex_modifications:{rules:.}}]}' karabiner/*.json
+jq -s '{profiles:[{complex_modifications:{rules:.}}]}' karabiner/[0-9]*.json
 ```
 
-**B. Install as an importable asset** — wrap them in the asset format and drop the result
+**C. Install as an importable asset** — wrap them in the asset format and drop the result
 into `~/.config/karabiner/assets/complex_modifications/`, then enable the rules from
 *Karabiner-Elements → Complex Modifications → Add rule*:
 
 ```bash
-jq -s '{title:"macos-configs",rules:.}' karabiner/*.json > ~/.config/karabiner/assets/complex_modifications/macos-configs.json
+jq -s '{title:"macos-configs",rules:.}' karabiner/[0-9]*.json > ~/.config/karabiner/assets/complex_modifications/macos-configs.json
 ```
 
 Karabiner-Elements picks up changes to its config automatically; assets are read when the
@@ -323,7 +317,8 @@ Karabiner-Elements picks up changes to its config automatically; assets are read
 ## `aerospace.toml` — AeroSpace
 
 Config for [AeroSpace](https://nikitabobko.github.io/AeroSpace/), an i3-like tiling window
-manager for macOS that works without disabling SIP. Lives at `~/.aerospace.toml`.
+manager for macOS that works without disabling SIP. Lives at
+`~/.config/aerospace/aerospace.toml`.
 
 **General behaviour**
 
@@ -382,9 +377,8 @@ binding runs `workspace X` and then, guarded by
 started only when the workspace is empty, and focusing a workspace that already has
 windows never steals focus or spawns duplicates.
 
-Two Karabiner interactions to keep in mind: rule 05 intercepts `SUPER + M` (see its note
-above), and rule 10 turns a held **Tab** into ⌘, so the `⌥Tab` / `⌥⇧Tab` bindings need a
-quick, deliberate Tab tap.
+One Karabiner interaction to keep in mind: rule 09 turns a held **Tab** into ⌘, so the
+`⌥Tab` / `⌥⇧Tab` bindings need a quick, deliberate Tab tap.
 
 ---
 
@@ -500,10 +494,11 @@ editor) — they are present but deliberately left unbound.
 
 1. Install [Karabiner-Elements](https://karabiner-elements.pqrs.org/),
    [AeroSpace](https://nikitabobko.github.io/AeroSpace/) and Final Cut Pro.
-2. Install the Karabiner rules with one of the two commands in
-   [Installing the rules](#installing-the-rules), then enable them in the app.
-3. Copy `aerospace.toml` to `~/.aerospace.toml` and reload (`⌃⌥⇧⌘S`, then `esc`).
+2. Install the Karabiner config with one of the commands in
+   [Installing the rules](#installing-the-rules), then enable it in the app.
+3. Copy `aerospace.toml` to `~/.config/aerospace/aerospace.toml` and reload
+   (`SUPER+⌘ S`, then `esc`).
 4. Import `finalcutpro.commandset` from *Final Cut Pro → Commands → Import…*.
-5. Fix the machine-specific bits: the `/Users/mattia` path in rule 08, the
-   `/Volumes/vvault` mount in rule 09, and the
+5. Fix the machine-specific bits: the `/Users/mattia` path in rule 07, the
+   `/Volumes/vvault` mount in rule 08, and the
    `~/script_helpers/toggle_music_volume.sh` script used by rule 04.
