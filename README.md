@@ -8,7 +8,8 @@ diffed, versioned and restored on a fresh machine.
 .
 ├── karabiner/
 │   ├── 01…11-*.json        # Karabiner-Elements complex modifications, one rule per file
-│   └── karabiner.json      # the complete Karabiner config, ready to drop in
+│   ├── karabiner.json      # the complete Karabiner config, ready to drop in
+│   └── script_helpers/     # shell scripts the rules shell out to
 ├── aerospace.toml          # AeroSpace tiling window manager config
 └── finalcutpro.commandset  # Final Cut Pro keyboard command set (binary plist)
 ```
@@ -125,11 +126,18 @@ script:
 /Users/$(whoami)/script_helpers/toggle_music_volume.sh
 ```
 
-The script lives outside this repo and is expected to flip Apple Music between a "loud"
-and a "quiet" volume — a one-key ducking switch for when someone starts talking.
+The script is a one-key ducking switch for when someone starts talking: an `osascript` call
+that reads Music's `sound volume` and flips it between **100** (anything below 100 jumps
+back to full) and **10**.
 
-> **Dependency:** this rule is a no-op unless `~/script_helpers/toggle_music_volume.sh`
-> exists and is executable.
+> **Dependency:** the rule shells out to an absolute path, so it is a no-op unless the
+> script sits at `~/script_helpers/toggle_music_volume.sh` and is executable:
+>
+> ```bash
+> cp -R karabiner/script_helpers ~/ && chmod +x ~/script_helpers/*.sh
+> ```
+
+**Script:** [`script_helpers/toggle_music_volume.sh`](karabiner/script_helpers/toggle_music_volume.sh)
 
 **File:** [`04-volume-up-and-down-for-apple-music.json`](karabiner/04-volume-up-and-down-for-apple-music.json)
 
@@ -499,6 +507,11 @@ editor) — they are present but deliberately left unbound.
 3. Copy `aerospace.toml` to `~/.config/aerospace/aerospace.toml` and reload
    (`SUPER+⌘ S`, then `esc`).
 4. Import `finalcutpro.commandset` from *Final Cut Pro → Commands → Import…*.
-5. Fix the machine-specific bits: the `/Users/mattia` path in rule 07, the
-   `/Volumes/vvault` mount in rule 08, and the
-   `~/script_helpers/toggle_music_volume.sh` script used by rule 04.
+5. Install the helper scripts rule 04 depends on:
+
+   ```bash
+   cp -R karabiner/script_helpers ~/ && chmod +x ~/script_helpers/*.sh
+   ```
+
+6. Fix the machine-specific bits: the `/Users/mattia` path in rule 07 and the
+   `/Volumes/vvault` mount in rule 08.
