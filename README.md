@@ -31,7 +31,7 @@ otherwise wasted keys into modifiers**, so that the hands never leave the home a
 
 | Physical key | What it becomes |
 | --- | --- |
-| `caps lock` (held) | `⌃⌥⇧` — the "hyper" modifier used by AeroSpace and by the shell-command rules |
+| `caps lock` (held) | `⌃⌥⇧` — the "hyper"/super modifier used by AeroSpace and by the shell-command rules |
 | `caps lock` (tapped) | `_` (underscore) |
 | `tab` (held) | `⌘` |
 | `tab` (tapped) | `tab` |
@@ -42,6 +42,11 @@ otherwise wasted keys into modifiers**, so that the hands never leave the home a
 Because Caps Lock emits `⌃⌥⇧`, every AeroSpace binding in `aerospace.toml`
 (`alt-ctrl-shift-*`) is reachable as **Caps Lock + key**, and adding `⌘` on top
 (`cmd-alt-ctrl-shift-*`) is **Caps Lock + Tab + key**.
+
+The two layers also compose in a less obvious way: since Karabiner turns `page up`/`page
+down` into `⌘=`/`⌘-` while letting the held modifiers through, **Caps Lock + Page Up/Down**
+arrives at AeroSpace as `cmd-alt-ctrl-shift-equal`/`-minus` — which is exactly what the
+window resize bindings listen for.
 
 ---
 
@@ -132,7 +137,12 @@ Global. `⌃⌥⇧ + M` runs `open /System/Applications/Music.app`, focusing App
 already running and launching it otherwise. **M** for Music — the pattern is meant to grow
 into more letters, one app each.
 
-Pairs with the AeroSpace rule that automatically parks Apple Music on workspace 4.
+> **Overlap with AeroSpace:** this rule swallows `⌃⌥⇧ + M` before AeroSpace can see it, so
+> the `alt-ctrl-shift-m = workspace M` binding never fires. The end result is nearly the
+> same — Music is launched/focused and AeroSpace follows the focus onto workspace M, where
+> `on-window-detected` parks it — but the rule is now redundant with the workspace binding,
+> which additionally does nothing when Music is already open. Delete this rule if you want
+> `⌃⌥⇧ + M` to be a plain workspace switch.
 
 **File:** [`05-quick-app-opener.json`](karabiner/05-quick-app-opener.json)
 
@@ -154,6 +164,10 @@ Modifiers are optional, so the mapping fires however the keys are pressed. Usefu
 full-size keyboards, remote presenters and numeric keypads whose paging keys would
 otherwise go unused — and it makes zooming a single, non-chorded keystroke in browsers,
 editors and timelines.
+
+Because held modifiers pass through untouched, **Caps Lock + Page Up/Down** comes out as
+`⌃⌥⇧⌘=` / `⌃⌥⇧⌘-`, which AeroSpace binds to `resize smart +50` / `-50`. Same two keys:
+zoom the content on their own, resize the window with the super key held.
 
 **File:** [`06-page-up-down-to-cmd-cmd.json`](karabiner/06-page-up-down-to-cmd-cmd.json)
 
@@ -321,20 +335,26 @@ manager for macOS that works without disabling SIP. Lives at `~/.aerospace.toml`
 - QWERTY key mapping; the mouse re-centers on the newly focused monitor.
 - Gaps: `10` inner (both axes), outer `30` left/right, `15` top, `20` bottom.
 
-**Main mode bindings** — every one of these starts with `alt-ctrl-shift`, i.e. **Caps Lock**
-under the Karabiner layout above:
+**Main mode bindings.** Two modifier groups are used throughout — under the Karabiner
+layout above, **`SUPER` = Caps Lock** and **`SUPER+⌘` = Caps Lock + Tab**:
 
 | Binding | Action |
 | --- | --- |
-| `⌃⌥⇧ T` / `A` / `F` | Switch layout: tiles / accordion / floating ⇄ tiling |
-| `⌃⌥⇧ ←↓↑→` | Move the focused window |
-| `⌃⌥⇧⌘ ←↓↑→` | `join-with` — merge the window into the neighbouring container |
-| `⌃⌥⇧ 1…4` | Focus workspace 1–4 |
-| `⌃⌥⇧⌘ 1…4` | Move the window to workspace 1–4 **and** follow it |
-| `⌃⌥⇧ -` / `=` | Resize the window smart `-50` / `+50` |
+| `SUPER H J K L` | Move the focused window (vim directions) |
+| `SUPER+⌘ H J K L` | `join-with` — merge the window into the neighbouring container |
+| `SUPER 1…5 M F Z C` | Focus a workspace (and launch its app if empty) |
+| `SUPER+⌘ 1…5 M F Z C` | Move the window to that workspace **and** follow it |
+| `SUPER Page Up` / `Page Down` | Resize the window smart `+50` / `-50` |
+| `SUPER T` / `A` | Layout: tiles / accordion |
+| `SUPER+⌘ T` | Layout: floating ⇄ tiling |
 | `⌥Tab` | Workspace back-and-forth |
 | `⌥⇧Tab` | Move the current workspace to the next monitor (wrapping) |
-| `⌃⌥⇧⌘ S` | Enter *service* mode |
+| `SUPER+⌘ S` | Enter *service* mode |
+
+Floating sits on `SUPER+⌘ T` rather than on `F`, which is now the Finder workspace. The
+resize bindings are written as `cmd-alt-ctrl-shift-equal`/`-minus` because that is what
+Karabiner's page-key rule actually delivers — see
+[the note above](#the-layered-idea-behind-this-setup).
 
 **Service mode** (a one-shot mode that returns to `main`):
 
@@ -344,17 +364,27 @@ under the Karabiner layout above:
 | `r` | Flatten the workspace tree (reset the layout) |
 | `backspace` | Close all windows except the current one |
 
-**Automatic window placement** (`on-window-detected`):
+**Workspaces.** Numbers are free-form; letters are dedicated to one app each.
 
-| App | Workspace |
-| --- | --- |
-| Final Cut Pro (`com.apple.FinalCutTrial`) | 1 |
-| Finder | 2 |
-| Zen Browser (`app.zen-browser.zen`) | 3 |
-| Apple Music | 4 |
+| Workspace | Contents | Auto-launched app (`open -b`) |
+| --- | --- | --- |
+| `1` | Video editing — Recut (`co.tinywins.recut`), Final Cut Pro (`com.apple.FinalCutTrial`) | — |
+| `2` `3` `4` `5` | Free | — |
+| `M` | Music | `com.apple.Music` |
+| `F` | Finder | `com.apple.finder` (opens `~`) |
+| `Z` | Zen Browser | `app.zen-browser.zen` |
+| `C` | Coding — Claude | `com.anthropic.claudefordesktop` |
 
-Note that Karabiner rule 10 turns a held **Tab** into ⌘, so the `⌥Tab` / `⌥⇧Tab` bindings
-must be pressed with a quick, deliberate Tab.
+Apps reach their workspace through `on-window-detected` rules, which fire when a window
+appears. The four lettered workspaces additionally **launch their app on demand**: the
+binding runs `workspace X` and then, guarded by
+`aerospace list-windows --workspace X --count`, an `open -b <bundle-id>` — so the app is
+started only when the workspace is empty, and focusing a workspace that already has
+windows never steals focus or spawns duplicates.
+
+Two Karabiner interactions to keep in mind: rule 05 intercepts `SUPER + M` (see its note
+above), and rule 10 turns a held **Tab** into ⌘, so the `⌥Tab` / `⌥⇧Tab` bindings need a
+quick, deliberate Tab tap.
 
 ---
 
