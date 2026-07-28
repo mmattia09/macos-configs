@@ -345,7 +345,7 @@ layout above, **`SUPER` = Caps Lock** and **`SUPER+⌘` = Caps Lock + Tab**:
 | --- | --- |
 | `SUPER H J K L` | Move the focused window (vim directions) |
 | `SUPER+⌘ H J K L` | `join-with` — merge the window into the neighbouring container |
-| `SUPER 1…5 M F Z C X` | Focus a workspace (and launch its app if empty) |
+| `SUPER 1…5 M F Z C X` | Focus a workspace (`M F Z X` launch their app if empty) |
 | `SUPER+⌘ 1…5 M F Z C X` | Move the window to that workspace **and** follow it |
 | `SUPER Page Up` / `Page Down` | Resize the window smart `+50` / `-50` |
 | `SUPER T` / `A` | Layout: tiles / accordion |
@@ -376,15 +376,16 @@ Karabiner's page-key rule actually delivers — see
 | `M` | Music | `com.apple.Music` |
 | `F` | Finder | `com.apple.finder` (opens `~`) |
 | `Z` | Zen Browser | `app.zen-browser.zen` |
-| `C` | Coding — Claude | `com.anthropic.claudefordesktop` |
+| `C` | Coding — Claude | — (assigned, never launched) |
 | `X` | Calendar — Notion Calendar | `com.cron.electron` (still its old Cron id) |
 
 Apps reach their workspace through `on-window-detected` rules, which fire when a window
-appears. The five lettered workspaces additionally **launch their app on demand**: the
-binding runs `workspace <W>` and then, guarded by
+appears. `M`, `F`, `Z` and `X` additionally **launch their app on demand**: the binding
+runs `workspace <W>` and then, guarded by
 `aerospace list-windows --workspace <W> --count`, an `open -b <bundle-id>` — so the app is
 started only when the workspace is empty, and focusing a workspace that already has
-windows never steals focus or spawns duplicates.
+windows never steals focus or spawns duplicates. `C` deliberately opts out: Claude lands
+there when it is running, but `SUPER + C` is a plain workspace switch and never starts it.
 
 Two Karabiner interactions to keep in mind:
 

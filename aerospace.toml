@@ -10,7 +10,7 @@
 #  CHEAT SHEET
 #    SUPER      H J K L           move the focused window        (vim directions)
 #    SUPER+CMD  H J K L           join the window with its neighbour
-#    SUPER      1..5 M F Z C X    focus workspace  (opens its app if empty)
+#    SUPER      1..5 M F Z C X    focus workspace  (M F Z X open their app if empty)
 #    SUPER+CMD  1..5 M F Z C X    move the window there and follow it
 #    SUPER      Page Up / Down    resize the focused window +50 / -50
 #    SUPER      T / A             layout tiles / accordion
@@ -127,8 +127,11 @@ alt-ctrl-shift-5 = 'workspace 5'
 alt-ctrl-shift-m = ['workspace M', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace M --count)" = 0 ] && open -b com.apple.Music']
 alt-ctrl-shift-f = ['workspace F', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace F --count)" = 0 ] && open -b com.apple.finder ~']
 alt-ctrl-shift-z = ['workspace Z', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace Z --count)" = 0 ] && open -b app.zen-browser.zen']
-alt-ctrl-shift-c = ['workspace C', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace C --count)" = 0 ] && open -b com.anthropic.claudefordesktop']
 alt-ctrl-shift-x = ['workspace X', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace X --count)" = 0 ] && open -b com.cron.electron']
+
+# C is the exception: Claude is assigned to the workspace (see the bottom of the
+# file) but is never launched from here, so this is a plain switch.
+alt-ctrl-shift-c = 'workspace C'
 
 # --- Move the focused window to a workspace and follow it --------------------
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
