@@ -345,8 +345,8 @@ layout above, **`SUPER` = Caps Lock** and **`SUPER+⌘` = Caps Lock + Tab**:
 | --- | --- |
 | `SUPER H J K L` | Move the focused window (vim directions) |
 | `SUPER+⌘ H J K L` | `join-with` — merge the window into the neighbouring container |
-| `SUPER 1…5 M F Z C X` | Focus a workspace (`M F Z X` launch their app if empty) |
-| `SUPER+⌘ 1…5 M F Z C X` | Move the window to that workspace **and** follow it |
+| `SUPER 1…5 M F Z C X W O` | Focus a workspace (all but `C` launch their app if empty) |
+| `SUPER+⌘ 1…5 M F Z C X W O` | Move the window to that workspace **and** follow it |
 | `SUPER Page Up` / `Page Down` | Resize the window smart `+50` / `-50` |
 | `SUPER T` / `A` | Layout: tiles / accordion |
 | `SUPER+⌘ T` | Layout: floating ⇄ tiling |
@@ -371,19 +371,21 @@ Karabiner's page-key rule actually delivers — see
 
 | Workspace | Contents | Auto-launched app (`open -b`) |
 | --- | --- | --- |
-| `1` | Video editing — Recut (`co.tinywins.recut`), Final Cut Pro (`com.apple.FinalCutTrial`) | — |
+| `1` | Video editing — Recut (`co.tinywins.recut`), Final Cut Pro (`com.apple.FinalCutApp`) | — |
 | `2` `3` `4` `5` | Free | — |
 | `M` | Music | `com.apple.Music` |
 | `F` | Finder | `com.apple.finder` (opens `~`) |
 | `Z` | Zen Browser | `app.zen-browser.zen` |
 | `C` | Coding — Claude | — (assigned, never launched) |
 | `X` | Calendar — Notion Calendar | `com.cron.electron` (still its old Cron id) |
+| `W` | Messaging — WhatsApp | `net.whatsapp.WhatsApp` |
+| `O` | Notes — Obsidian | `md.obsidian` |
 
 Apps reach their workspace through `on-window-detected` rules, which fire when a window
-appears. `M`, `F`, `Z` and `X` additionally **launch their app on demand**: the binding
-runs `workspace <W>` and then, guarded by
-`aerospace list-windows --workspace <W> --count`, an `open -b <bundle-id>` — so the app is
-started only when the workspace is empty, and focusing a workspace that already has
+appears. Every lettered workspace except `C` additionally **launches its app on demand**:
+the binding runs `workspace <WS>` and then, guarded by
+`aerospace list-windows --workspace <WS> --count`, an `open -b <bundle-id>` — so the app
+is started only when the workspace is empty, and focusing a workspace that already has
 windows never steals focus or spawns duplicates. `C` deliberately opts out: Claude lands
 there when it is running, but `SUPER + C` is a plain workspace switch and never starts it.
 

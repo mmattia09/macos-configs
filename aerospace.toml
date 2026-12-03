@@ -10,8 +10,8 @@
 #  CHEAT SHEET
 #    SUPER      H J K L           move the focused window        (vim directions)
 #    SUPER+CMD  H J K L           join the window with its neighbour
-#    SUPER      1..5 M F Z C X    focus workspace  (M F Z X open their app if empty)
-#    SUPER+CMD  1..5 M F Z C X    move the window there and follow it
+#    SUPER      1..5 M F Z C X W O   focus ws  (all but C open their app if empty)
+#    SUPER+CMD  1..5 M F Z C X W O   move the window there and follow it
 #    SUPER      Page Up / Down    resize the focused window +50 / -50
 #    SUPER      T / A             layout tiles / accordion
 #    SUPER+CMD  T                 layout floating <-> tiling
@@ -25,6 +25,8 @@
 #    3  free                                      Z  Zen Browser
 #    4  free                                      C  coding (Claude)
 #    5  free                                      X  calendar (Notion Calendar)
+#                                                 W  WhatsApp
+#                                                 O  Obsidian
 # =============================================================================
 
 
@@ -128,6 +130,8 @@ alt-ctrl-shift-m = ['workspace M', 'exec-and-forget [ "$(/opt/homebrew/bin/aeros
 alt-ctrl-shift-f = ['workspace F', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace F --count)" = 0 ] && open -b com.apple.finder ~']
 alt-ctrl-shift-z = ['workspace Z', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace Z --count)" = 0 ] && open -b app.zen-browser.zen']
 alt-ctrl-shift-x = ['workspace X', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace X --count)" = 0 ] && open -b com.cron.electron']
+alt-ctrl-shift-w = ['workspace W', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace W --count)" = 0 ] && open -b net.whatsapp.WhatsApp']
+alt-ctrl-shift-o = ['workspace O', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace O --count)" = 0 ] && open -b md.obsidian']
 
 # C is the exception: Claude is assigned to the workspace (see the bottom of the
 # file) but is never launched from here, so this is a plain switch.
@@ -145,6 +149,8 @@ cmd-alt-ctrl-shift-f = ['move-node-to-workspace F', 'workspace F']
 cmd-alt-ctrl-shift-z = ['move-node-to-workspace Z', 'workspace Z']
 cmd-alt-ctrl-shift-c = ['move-node-to-workspace C', 'workspace C']
 cmd-alt-ctrl-shift-x = ['move-node-to-workspace X', 'workspace X']
+cmd-alt-ctrl-shift-w = ['move-node-to-workspace W', 'workspace W']
+cmd-alt-ctrl-shift-o = ['move-node-to-workspace O', 'workspace O']
 
 # --- Workspaces and monitors -------------------------------------------------
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
@@ -177,8 +183,9 @@ backspace = ['close-all-windows-but-current', 'mode main']
     if.app-id = 'co.tinywins.recut'
     run = 'move-node-to-workspace 1'
 
+# 'Final Cut Pro Creator Studio.app'; the trial used com.apple.FinalCutTrial.
 [[on-window-detected]]
-    if.app-id = 'com.apple.FinalCutTrial'
+    if.app-id = 'com.apple.FinalCutApp'
     run = 'move-node-to-workspace 1'
 
 # --- M: music ----------------------------------------------------------------
@@ -206,3 +213,13 @@ backspace = ['close-all-windows-but-current', 'mode main']
 [[on-window-detected]]
     if.app-id = 'com.cron.electron'
     run = 'move-node-to-workspace X'
+
+# --- W: messaging ------------------------------------------------------------
+[[on-window-detected]]
+    if.app-id = 'net.whatsapp.WhatsApp'
+    run = 'move-node-to-workspace W'
+
+# --- O: notes ----------------------------------------------------------------
+[[on-window-detected]]
+    if.app-id = 'md.obsidian'
+    run = 'move-node-to-workspace O'
