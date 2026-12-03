@@ -33,6 +33,17 @@
 # -----------------------------------------------------------------------------
 #  Startup
 # -----------------------------------------------------------------------------
+# Opt into the current config semantics. Without this key AeroSpace assumes
+# version 1 and warns on every reload since 0.21.0.
+# See: https://nikitabobko.github.io/AeroSpace/guide#config-version
+config-version = 2
+
+# The one behavioural difference of version 2: under version 1 this list was
+# inferred from the right-hand side of the workspace bindings, which version 2
+# drops in favour of an explicit list (its fallback is an empty array). These
+# are the workspaces that keep existing even while they hold no window.
+persistent-workspaces = ["1", "2", "3", "4", "5", "M", "F", "Z", "C", "X", "W", "O"]
+
 after-startup-command = []
 start-at-login = true
 

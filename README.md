@@ -330,6 +330,11 @@ manager for macOS that works without disabling SIP. Lives at
 
 **General behaviour**
 
+- `config-version = 2`, with `persistent-workspaces` listed explicitly. Version 2's only
+  behavioural change is that this list is no longer inferred from the right-hand side of
+  the workspace bindings, so it has to be spelled out — otherwise the lettered and unused
+  numeric workspaces would stop existing while empty. AeroSpace warns on every reload
+  without the key, from 0.21.0 on.
 - Starts at login; no startup commands.
 - Container normalization enabled (flatten single-child containers, alternate orientation
   when nesting).
