@@ -10,14 +10,14 @@
 #  CHEAT SHEET
 #    SUPER      H J K L           move the focused window        (vim directions)
 #    SUPER+CMD  H J K L           join the window with its neighbour
-#    SUPER      1..5 M F Z C X W O   focus ws  (all but C open their app if empty)
-#    SUPER+CMD  1..5 M F Z C X W O   move the window there and follow it
+#    SUPER      1..5 M F Z C X W O R  focus ws (all but C open their app if empty)
+#    SUPER+CMD  1..5 M F Z C X W O R  move the window there and follow it
 #    SUPER      Page Up / Down    resize the focused window +50 / -50
 #    SUPER      T / A             layout tiles / accordion
 #    SUPER+CMD  T                 layout floating <-> tiling
 #    ALT        Tab               previous workspace (back and forth)
 #    ALT+SHIFT  Tab               move the workspace to the next monitor
-#    SUPER+CMD  S                 service mode
+#    SUPER+CMD  \                 service mode
 #
 #  WORKSPACES
 #    1  video editing (Recut, Final Cut Pro)      M  Music
@@ -27,6 +27,7 @@
 #    5  free                                      X  calendar (Notion Calendar)
 #                                                 W  WhatsApp
 #                                                 O  Obsidian
+#                                                 R  Reminders
 # =============================================================================
 
 
@@ -42,7 +43,7 @@ config-version = 2
 # inferred from the right-hand side of the workspace bindings, which version 2
 # drops in favour of an explicit list (its fallback is an empty array). These
 # are the workspaces that keep existing even while they hold no window.
-persistent-workspaces = ["1", "2", "3", "4", "5", "M", "F", "Z", "C", "X", "W", "O"]
+persistent-workspaces = ["1", "2", "3", "4", "5", "M", "F", "Z", "C", "X", "W", "O", "R"]
 
 after-startup-command = []
 start-at-login = true
@@ -143,6 +144,7 @@ alt-ctrl-shift-z = ['workspace Z', 'exec-and-forget [ "$(/opt/homebrew/bin/aeros
 alt-ctrl-shift-x = ['workspace X', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace X --count)" = 0 ] && open -b com.cron.electron']
 alt-ctrl-shift-w = ['workspace W', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace W --count)" = 0 ] && open -b net.whatsapp.WhatsApp']
 alt-ctrl-shift-o = ['workspace O', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace O --count)" = 0 ] && open -b md.obsidian']
+alt-ctrl-shift-r = ['workspace R', 'exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace R --count)" = 0 ] && open -b com.apple.reminders']
 
 # C is the exception: Claude is assigned to the workspace (see the bottom of the
 # file) but is never launched from here, so this is a plain switch.
@@ -162,6 +164,7 @@ cmd-alt-ctrl-shift-c = ['move-node-to-workspace C', 'workspace C']
 cmd-alt-ctrl-shift-x = ['move-node-to-workspace X', 'workspace X']
 cmd-alt-ctrl-shift-w = ['move-node-to-workspace W', 'workspace W']
 cmd-alt-ctrl-shift-o = ['move-node-to-workspace O', 'workspace O']
+cmd-alt-ctrl-shift-r = ['move-node-to-workspace R', 'workspace R']
 
 # --- Workspaces and monitors -------------------------------------------------
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
@@ -170,8 +173,12 @@ alt-tab       = 'workspace-back-and-forth'
 alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
 # --- Modes -------------------------------------------------------------------
+# Backslash, not S: S sits under the same hand that holds Caps Lock + Tab, and
+# brushing it drops you into service mode, where none of the bindings below
+# work and backspace closes every window but the focused one. The menu bar
+# shows '(S)' while that mode is active.
 # See: https://nikitabobko.github.io/AeroSpace/commands#mode
-cmd-alt-ctrl-shift-s = 'mode service'
+cmd-alt-ctrl-shift-backslash = 'mode service'
 
 
 # =============================================================================
@@ -234,3 +241,8 @@ backspace = ['close-all-windows-but-current', 'mode main']
 [[on-window-detected]]
     if.app-id = 'md.obsidian'
     run = 'move-node-to-workspace O'
+
+# --- R: reminders ------------------------------------------------------------
+[[on-window-detected]]
+    if.app-id = 'com.apple.reminders'
+    run = 'move-node-to-workspace R'

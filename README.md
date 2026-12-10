@@ -350,21 +350,26 @@ layout above, **`SUPER` = Caps Lock** and **`SUPER+⌘` = Caps Lock + Tab**:
 | --- | --- |
 | `SUPER H J K L` | Move the focused window (vim directions) |
 | `SUPER+⌘ H J K L` | `join-with` — merge the window into the neighbouring container |
-| `SUPER 1…5 M F Z C X W O` | Focus a workspace (all but `C` launch their app if empty) |
-| `SUPER+⌘ 1…5 M F Z C X W O` | Move the window to that workspace **and** follow it |
+| `SUPER 1…5 M F Z C X W O R` | Focus a workspace (all but `C` launch their app if empty) |
+| `SUPER+⌘ 1…5 M F Z C X W O R` | Move the window to that workspace **and** follow it |
 | `SUPER Page Up` / `Page Down` | Resize the window smart `+50` / `-50` |
 | `SUPER T` / `A` | Layout: tiles / accordion |
 | `SUPER+⌘ T` | Layout: floating ⇄ tiling |
 | `⌥Tab` | Workspace back-and-forth |
 | `⌥⇧Tab` | Move the current workspace to the next monitor (wrapping) |
-| `SUPER+⌘ S` | Enter *service* mode |
+| `SUPER+⌘ \` | Enter *service* mode |
 
 Floating sits on `SUPER+⌘ T` rather than on `F`, which is now the Finder workspace. The
 resize bindings are written as `cmd-alt-ctrl-shift-equal`/`-minus` because that is what
 Karabiner's page-key rule actually delivers — see
 [the note above](#the-layered-idea-behind-this-setup).
 
-**Service mode** (a one-shot mode that returns to `main`):
+**Service mode** (a one-shot mode that returns to `main`). It sits on `SUPER+⌘ \` rather
+than on `S`: the left hand already holds Caps Lock + Tab, so a key under that same hand is
+easy to brush by accident, and in service mode none of the bindings above work while
+`backspace` closes every window but the focused one. The menu bar shows `(S)` — AeroSpace
+prefixes the title with the first letter of any non-`main` binding mode — so you can tell
+at a glance that you are in it; `esc` gets you out.
 
 | Key | Action |
 | --- | --- |
@@ -385,6 +390,7 @@ Karabiner's page-key rule actually delivers — see
 | `X` | Calendar — Notion Calendar | `com.cron.electron` (still its old Cron id) |
 | `W` | Messaging — WhatsApp | `net.whatsapp.WhatsApp` |
 | `O` | Notes — Obsidian | `md.obsidian` |
+| `R` | Reminders | `com.apple.reminders` |
 
 Apps reach their workspace through `on-window-detected` rules, which fire when a window
 appears. Every lettered workspace except `C` additionally **launches its app on demand**:
